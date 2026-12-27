@@ -16,6 +16,7 @@ vi.mock('./Services/anecdotes', () => ({
 
 import anecdotesService from './Services/anecdotes'
 import { useAnecdoteStore, useAnecdoteActions, useAnecdotes } from './store'
+import { useNoteActions } from '../../../Part6-Learning/noteApp/src/store'
 
 beforeEach(() => {
   useAnecdoteStore.setState({ anecdotes:[], filter:'' })
@@ -80,5 +81,20 @@ describe('useAnecdoteActions()', () => {
     expect(screen.queryByText('first')).not.toBeInTheDocument()
     expect(screen.queryByText('third')).not.toBeInTheDocument()
 
+  })
+
+  it('voting increases the number of votes', async () => {
+    const anecdotes = [{ id: 1, content:'one', votes:0 }]
+    useAnecdoteStore.setState({ anecdotes })
+
+    anecdotesService.update.mockResolvedValue({id: 1, content:'one', votes:1})
+    const { result } = renderHook(() => useAnecdoteActions())
+
+    await act(async () => {
+      await result.current.addVote(1)
+    })
+
+    const { result : anecdotesResult } = renderHook(() => useAnecdotes())
+    expect(anecdotesResult.current[0].votes).toBe(1)
   })
 })
