@@ -3,7 +3,7 @@ import anecdoteService from './Services/anecdotes'
 import { useNotificationStore } from './notificationStore'
 
 // Anecdote Store
-const useAnecdoteStore = create((set, get) => ({
+ export const useAnecdoteStore = create((set, get) => ({
   anecdotes: [],
   filter:'',
 
