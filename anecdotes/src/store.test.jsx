@@ -1,5 +1,9 @@
 import { describe, it, beforeEach, vi, expect } from 'vitest'
-import { renderHook, act} from '@testing-library/react'
+import { renderHook, act, render, screen } from '@testing-library/react'
+import '@testing-library/jest-dom/vitest'
+import userEvent from '@testing-library/user-event'
+import AnecdoteList from './components/AnecdoteList'
+import Filter from './components/Filter'
 
 vi.mock('./Services/anecdotes', () => ({
   default : {
@@ -51,5 +55,30 @@ describe('useAnecdoteActions()', () => {
       anecdotes[1],
       anecdotes[0]
       ])
+  })
+
+  it('React component receives properly filtered list of anecdotes', async () => {
+    const anecdotes = [
+      { id: 1, content:'first', votes:0 },
+      { id: 2, content:'second', votes:18 },
+      { id: 3, content:'third', votes:12 }
+    ]
+
+    useAnecdoteStore.setState({ anecdotes, filter:'' })
+    const user = userEvent.setup()
+
+    render(
+      <>
+        <Filter />
+        <AnecdoteList />
+      </>
+    )
+    const input = screen.getByTestId('filter')
+    await user.type(input, 'second')
+
+    expect(screen.getByText('second')).toBeVisible()
+    expect(screen.queryByText('first')).not.toBeInTheDocument()
+    expect(screen.queryByText('third')).not.toBeInTheDocument()
+
   })
 })
