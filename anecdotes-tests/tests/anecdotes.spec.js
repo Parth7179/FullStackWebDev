@@ -24,14 +24,37 @@ const sortedContents = [...initialAnecdotes]
 // json-server watches db.json and reloads it on change, but the reload is
 // async, so poll the API until it reflects the reset data before continuing.
 const resetDb = async ({ request }) => {
-  writeFileSync(dbPath, JSON.stringify({ anecdotes: initialAnecdotes }, null, 2))
+  const url = 'http://localhost:3001/anecdotes'
 
-  await expect(async () => {
-    const response = await request.get("http://localhost:3001/anecdotes")
-    const data = await response.json()
-    expect(data).toHaveLength(initialAnecdotes.length)
-    expect(data.every((a) => a.votes === initialAnecdotes.find((i) => i.id === a.id)?.votes)).toBe(true)
-  }).toPass({ timeout: 10000 })
+  const response = await request.get(url)
+  expect(response.ok()).toBe(true)
+
+  const anecdotes = await response.json()
+
+  for (const anecdote of anecdotes) {
+    const result = await request.delete(`${url}/${anecdote.id}`)
+    expect(result.ok()).toBe(true)
+  }
+
+  const restored = []
+
+  for (const { content, votes } of initialAnecdotes) {
+    const result = await request.post(url, {
+      data: { content, votes }
+    })
+    expect(result.ok()).toBe(true)
+
+    const created = await result.json()
+
+    expect(created).toMatchObject({ content, votes })
+    expect(typeof created.id).toBe('string')
+
+    restored.push({ id: created.id, content, votes })
+  }
+
+  const updatedResponse = await request.get(url)
+  expect(updatedResponse.ok()).toBe(true)
+  expect(await updatedResponse.json()).toEqual(restored)
 }
 
 // The block that wraps one anecdote's content and its "has N votes / vote / delete" row.
