@@ -16,7 +16,6 @@ vi.mock('./Services/anecdotes', () => ({
 
 import anecdotesService from './Services/anecdotes'
 import { useAnecdoteStore, useAnecdoteActions, useAnecdotes } from './store'
-import { useNoteActions } from '../../../Part6-Learning/noteApp/src/store'
 
 beforeEach(() => {
   useAnecdoteStore.setState({ anecdotes:[], filter:'' })
