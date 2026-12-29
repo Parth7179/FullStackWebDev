@@ -3,7 +3,7 @@ import Notification from './components/Notification'
 import { useAnecdotes } from './hooks/useAnecdotes'
 
 const App = () => {
-  const { anecdotes, isPending, isError } = useAnecdotes()
+  const { anecdotes, isPending, isError, addVote } = useAnecdotes()
 
   if(isPending){
     return <div>Loading anecdotes...</div>
@@ -12,8 +12,8 @@ const App = () => {
     return <div>Anecdote service is not available due to server problem</div>
   }
 
-  const handleVote = () => {
-    console.log('vote')
+  const handleVote = (anecdote) => {
+    addVote(anecdote)
   }
 
 
