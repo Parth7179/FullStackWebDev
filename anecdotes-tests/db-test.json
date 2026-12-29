@@ -2,29 +2,28 @@
   "anecdotes": [
     {
       "content": "Make it work, then make it fast",
-      "id": "5",
-      "votes": 0
+      "votes": 0,
+      "id": "niufB5eBUcE"
     },
     {
       "content": "There are two hard things in computer science",
-      "id": "4",
-      "votes": 3
+      "votes": 3,
+      "id": "z5LGzqb4UF4"
     },
     {
       "content": "Untested code is broken code",
-      "id": "3",
-      "votes": 3
+      "votes": 3,
+      "id": "oiR1xNnIlN4"
     },
     {
       "content": "Simplicity is the ultimate sophistication",
-      "id": "2",
-      "votes": 5
+      "votes": 5,
+      "id": "ek_05NmWYIg"
     },
     {
       "content": "Real artists ship code",
-      "id": "1",
-      "votes": 7
+      "votes": 7,
+      "id": "GW8CU2MIe6w"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

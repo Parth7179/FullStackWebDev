@@ -65,7 +65,7 @@ test.describe("Anecdotes (query-anecdotes)", () => {
       await page.goto("/")
 
       await expect(
-        page.getByText("anecdote service not available due to problems in server")
+        page.getByText("Anecdote service is not available due to server problem")
       ).toBeVisible({ timeout: 10000 })
 
       // Nothing else from the normal view should be rendered.

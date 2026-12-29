@@ -1,49 +1,29 @@
 {
   "anecdotes": [
     {
-      "content": "If it hurts, do it more often",
-      "id": "47145",
-      "votes": 4
-    },
-    {
-      "content": "Adding manpower to a late software project makes it later!",
-      "id": "21149",
-      "votes": 4
-    },
-    {
-      "content": "The first 90 percent of the code accounts for the first 90 percent of the development time...The remaining 10 percent of the code accounts for the other 90 percent of the development time.",
-      "id": "69581",
+      "id": "454973b9-e644-4f63-a2e4-f6eac00cb9ae",
+      "content": "Make it work, then make it fast",
       "votes": 0
     },
     {
-      "content": "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
-      "id": "36975",
-      "votes": 0
+      "id": "5e06ff3c-af2d-4fb9-967f-e13b93736b62",
+      "content": "There are two hard things in computer science",
+      "votes": 3
     },
     {
-      "content": "Premature optimization is the root of all evil.",
-      "id": "25170",
-      "votes": 0
+      "id": "7d34da45-5a71-413a-9a0f-e7b88af3e6a7",
+      "content": "Untested code is broken code",
+      "votes": 3
     },
     {
-      "content": "Debugging is twice as hard as writing the code in the first place. Therefore, if you write the code as cleverly as possible, you are, by definition, not smart enough to debug it.",
-      "id": "98312",
-      "votes": 11
+      "id": "07758081-bbcf-4a1e-a6a9-aafb8d3e040a",
+      "content": "Simplicity is the ultimate sophistication",
+      "votes": 5
     },
     {
-      "content": "ERERERE",
-      "votes": 0,
-      "id": "a7116654-45b8-4050-8094-028b4315abf5"
-    },
-    {
-      "content": "hehehehhehe",
-      "votes": 0,
-      "id": "13611969-ccd7-40a3-86af-d6c0a9738254"
-    },
-    {
-      "content": "QWQWQW",
-      "votes": 0,
-      "id": "98462c70-7d00-4f64-af0a-2718718af2f8"
+      "id": "99346544-c3dd-48f8-b828-f0067e69041d",
+      "content": "Real artists ship code",
+      "votes": 7
     }
   ]
 }
