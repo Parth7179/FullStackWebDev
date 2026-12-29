@@ -1,7 +1,9 @@
-import { useQuery} from '@tanstack/react-query'
-import { getAll } from '../services/request'
+import { useQueryClient, useMutation, useQuery} from '@tanstack/react-query'
+import { getAll,createAnecdote } from '../services/request'
 
 export const useAnecdotes = () => {
+  const queryClient = useQueryClient()
+
   const result = useQuery({
     queryKey: ['anecdotes'],
     queryFn: getAll,
@@ -9,10 +11,19 @@ export const useAnecdotes = () => {
     refetchOnWindowFocus: false,
   })
 
+  const newAnecdoteMutation = useMutation({
+    mutationFn: createAnecdote,
+    onSuccess : (newAnecdote) => {
+      const anecdotes = queryClient.getQueryData(['anecdotes'])
+      queryClient.setQueryData(['anecdotes'], anecdotes.concat(newAnecdote))
+    }
+  })
+
 
   return {
     anecdotes: result.data,
     isPending: result.isPending,
-    isError: result.isError
+    isError: result.isError,
+    addAnecdote: (content) => newAnecdoteMutation.mutate({content})
   }
 }
