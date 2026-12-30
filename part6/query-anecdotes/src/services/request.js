@@ -4,7 +4,8 @@ export const getAll = async () => {
   const response = await fetch(baseUrl)
 
   if(!response.ok){
-    throw new Error('Failed to fetch anecdotes')
+    const data = await response.json()
+    throw new Error(data.error)
   }
 
   return response.json()
@@ -19,7 +20,8 @@ export const createAnecdote = async (content) => {
   const response = await fetch(baseUrl, options)
 
   if(!response.ok){
-    throw new Error('Failed to create new Anecdote')
+    const data = await response.json()
+    throw new Error(data.error)
   }
 
   return response.json()
@@ -35,7 +37,8 @@ export const updateAnecdote = async (updatedAnecdote) => {
   const response = await fetch(`${baseUrl}/${updatedAnecdote.id}`, options)
 
   if(!response.ok){
-    throw new Error('Failed to update Anecdote')
+    const data = await response.json()
+    throw new Error(data.error)
   }
 
   return response.json()

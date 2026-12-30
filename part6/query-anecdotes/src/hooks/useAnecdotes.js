@@ -19,6 +19,9 @@ export const useAnecdotes = () => {
       const anecdotes = queryClient.getQueryData(['anecdotes'])
       queryClient.setQueryData(['anecdotes'], anecdotes.concat(newAnecdote))
       showNotification(`anecdote '${newAnecdote.content}' is created`)
+    },
+    onError: (error) => {
+      showNotification(`Error: ${error.message}`)
     }
   })
   const updateAnecdoteMutation = useMutation({
@@ -28,6 +31,9 @@ export const useAnecdotes = () => {
       const updatedAnecdotes = anecdotes.map( a=> a.id === updatedAnecdote.id? updatedAnecdote: a)
       queryClient.setQueryData(['anecdotes'], updatedAnecdotes)
       showNotification(`anecdote '${updatedAnecdote.content}' is Voted`)
+    },
+    onError: (error) => {
+      showNotification(`Error: ${error.message}`)
     }
   })
 

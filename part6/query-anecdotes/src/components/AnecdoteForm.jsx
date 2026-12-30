@@ -6,11 +6,6 @@ const AnecdoteForm = () => {
     event.preventDefault()
     const content = event.target.anecdote.value
     event.target.reset()
-    if(content.length < 5){
-      // temporary
-      alert('anecdote must be at least 5 characters long')
-      return
-    }
     addAnecdote(content)
     console.log('new anecdote')
   }
