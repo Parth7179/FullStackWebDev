@@ -1,0 +1,30 @@
+{
+  "anecdotes": [
+    {
+      "content": "w2ewe",
+      "votes": 4,
+      "id": "pTh6PhI5Jl8"
+    },
+    {
+      "content": "wewe",
+      "votes": 2,
+      "id": "7b0XUl0cAog"
+    },
+    {
+      "content": "wewe",
+      "votes": 2,
+      "id": "UDEyfLYEsbI"
+    },
+    {
+      "content": "wdwd",
+      "votes": 0,
+      "id": "quDmfzTulnk"
+    },
+    {
+      "content": "qsqs",
+      "votes": 0,
+      "id": "d4IvlqMblRA"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
